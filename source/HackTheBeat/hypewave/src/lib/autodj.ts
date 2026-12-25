@@ -139,6 +139,18 @@ export class AutoDjController {
     await this.playTrack(result.track, "첫 곡");
   }
 
+  /** 데모 신호를 현재 시각까지 재현하고 기존 쿨다운은 유지한다. */
+  injectDemoHype(): void {
+    if (this.snap.phase !== "playing") return;
+    const { warmupSec, rollingWindowSec, dbSampleIntervalMs: step, sustainMs } = this.cfg;
+    const end = this.now();
+    const rise = end - Math.ceil(sustainMs / step) * step;
+    const start = rise - Math.max(warmupSec, rollingWindowSec) * 1000;
+    this.trigger = { ...createTriggerState(), lastTriggerAt: this.trigger.lastTriggerAt };
+    for (let t = start; t < rise; t += step) this.onSample(50, t);
+    for (let t = rise; t <= end; t += step) this.onSample(70, t);
+  }
+
   /** 스펙 §2-4: dB 샘플 투입; HYPE 트리거 가능. */
   onSample(db: number, t?: number): void {
     if (this.snap.phase !== "playing") {

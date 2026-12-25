@@ -125,3 +125,19 @@ describe("AutoDjController — full service loop (mock)", () => {
     expect((last ?? []).length).toBeGreaterThan(0);
   });
 });
+
+it("demo injection fires immediately and respects cooldown", async () => {
+  const c = new AutoDjController({
+    config: DEFAULT_CONFIG,
+    getCurrentTrack: () => null,
+    recommend: async () => [{ title: "Seed", artist: "Demo" }],
+    search: makeMockSearch(),
+    play: async () => {},
+  });
+  await c.start("house");
+  c.onSample(50);
+  c.injectDemoHype();
+  expect(c.getSnapshot().hype).toBe(true);
+  c.injectDemoHype();
+  expect(c.getSnapshot().inCooldown).toBe(true);
+});

@@ -137,13 +137,7 @@ export default function Page() {
   }, [genre, mode, connected, player.ready, player.deviceId, buildController]);
 
   const injectHype = useCallback(() => {
-    const c = controllerRef.current;
-    if (!c) return;
-    // 앰비언트 타이머(백그라운드 탭에서 throttle됨)에 의존하지 않도록, 명시적 타임스탬프로
-    // 기준선 샘플 → 스파이크를 자체 주입.
-    const base = Date.now();
-    const seq = [50, 50, 50, 50, 50, 50, 70, 71, 70, 72, 71];
-    seq.forEach((db, i) => c.onSample(db, base + i * 120));
+    controllerRef.current?.injectDemoHype();
   }, []);
 
   const queueNext = useCallback(() => {
