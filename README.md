@@ -16,6 +16,7 @@ Hack the Beat에서 진행한 프로젝트다.
 
 ## 프로젝트 파일
 
+- 노션 · [HackTheBeat 기획 메모](https://app.notion.com/p/HackTheBeat-3cb1fd74b51f8062a1e4e6a511944bad)
 - [활동 자료](materials/)　[대외활동](materials/%EB%8C%80%EC%99%B8%ED%99%9C%EB%8F%99)
 - [소스 코드](source/)　[HackTheBeat](source/HackTheBeat)
 
