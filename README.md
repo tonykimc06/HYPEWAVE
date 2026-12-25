@@ -6,6 +6,10 @@
 
 마이크로 들어오는 소리의 크기가 급격히 올라가는 시점을 찾고, 그 순간 재생 중인 음악과 관객 반응을 연결한다.
 
+[HYPEWAVE 데모 열기](https://hypewave-tonykimc06.vercel.app/)
+
+장르를 입력하고 **세트 시작**을 누른 뒤 **HYPE 스파이크 주입**으로 관객 반응을 재현할 수 있다. 공개 데모는 예시 곡으로 진행하며 실제 Spotify 재생과 AI 추천은 제공하지 않는다.
+
 ## 2026 I/O Extended · Hack the Beat
 
 2026.08.29 · GDG Campus Korea

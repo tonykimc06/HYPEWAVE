@@ -2,8 +2,11 @@
 
 > 관중의 함성을 듣고 다음 곡을 스스로 고르는 **군중 반응형 오토 DJ**
 
-**🔴 라이브 데모 → https://crowddjdj.vercel.app**
-**📖 사용 가이드(HTML) → https://claude.ai/code/artifact/8ab1e46c-2757-4efe-9114-7319bc06ac44**
+[HYPEWAVE 데모 열기](https://hypewave-tonykimc06.vercel.app/)
+
+장르를 입력하고 **세트 시작**을 누른 뒤 **HYPE 스파이크 주입**으로 관객 반응을 재현할 수 있다. 공개 데모는 예시 곡으로 진행하며 실제 Spotify 재생과 AI 추천은 제공하지 않는다.
+
+**📖 사용 가이드(Claude 로그인 필요) → https://claude.ai/code/artifact/8ab1e46c-2757-4efe-9114-7319bc06ac44**
 
 파티 관중의 환호(마이크 **데시벨 스파이크**)를 감지해, 그 순간 재생 중이던 곡과
 어울리는 다음 곡을 **LLM으로 추천 → Spotify에서 검증 → 끊김 없이 이어 트는** 부스용
@@ -87,7 +90,7 @@ Spotify 대시보드에 **정확히** `http://127.0.0.1:5173/callback`를 Redire
 4. **장르 입력 → 세트 시작 ▶** → 첫 곡 재생
 5. 관중이 함성 → **HYPE!** → 유사곡 추천 → **다음 곡** 큐잉 → 곡 끝나면 자동 전환
 
-자세한 단계별 안내는 상단 **사용 가이드(HTML)** 참고.
+자세한 단계별 안내는 상단 **사용 가이드(Claude 로그인 필요)** 참고.
 
 ## ⚙️ 설정값 (`hypewave/src/lib/config.ts`)
 
