@@ -19,6 +19,8 @@ import { TrackCard } from "@/components/TrackCard";
 import { HypeBanner } from "@/components/HypeBanner";
 import { EventLog } from "@/components/EventLog";
 
+const demoOnly = process.env.NEXT_PUBLIC_DEMO_ONLY === "true";
+
 type Mode = "mock" | "live";
 type DbSource = "synthetic" | "mic";
 
@@ -40,6 +42,7 @@ export default function Page() {
 
   // 기존 Spotify 세션 감지 + OAuth 리다이렉트 파라미터 표시.
   useEffect(() => {
+    if (demoOnly) return;
     fetchAccessToken().then((t) => setConnected(!!t));
     const params = new URLSearchParams(window.location.search);
     if (params.get("connected")) {
@@ -86,11 +89,18 @@ export default function Page() {
         },
       });
     }
+    let demoTrack = 0;
     // Mock 모드: 실제 LLM(/api/llm, 실패 시 canned) + 시뮬레이션 덱.
     return new AutoDjController({
       config: DEFAULT_CONFIG,
       getCurrentTrack: () => null,
       recommend: async (args) => {
+        if (demoOnly) {
+          return Array.from({ length: 2 }, () => ({
+            title: `${genre.trim()} · Demo ${++demoTrack}`,
+            artist: "HYPEWAVE",
+          }));
+        }
         try {
           const r = await requestRecommendations(args);
           if (r.length) return r;
@@ -102,7 +112,7 @@ export default function Page() {
       search: makeMockSearch(),
       play: async () => {},
     });
-  }, [mode, player]);
+  }, [mode, player, genre]);
 
   const handleStart = useCallback(async () => {
     if (!genre.trim()) return;
@@ -159,9 +169,9 @@ export default function Page() {
           <button
             className={mode === "live" ? "is-on" : ""}
             onClick={() => !started && setMode("live")}
-            disabled={started}
+            disabled={started || demoOnly}
           >
-            Live (Spotify)
+            {demoOnly ? "Spotify 재생 미지원" : "Live (Spotify)"}
           </button>
         </div>
       </header>
