@@ -10,9 +10,14 @@
 
 2026.08.29 · GDG Campus Korea
 
-Hack the Beat에서 진행한 프로젝트다. 공개 개발 저장소의 이름은 HackTheBeat다.
+Hack the Beat에서 진행한 프로젝트다.
 
-[소스 코드](https://github.com/tonykimc06/HackTheBeat) · [행사 안내](https://event-us.kr/gdgcampuskorea/event/131744)
+[소스 코드](https://github.com/tonykimc06/HYPEWAVE/tree/main/source/HackTheBeat) · [행사 안내](https://event-us.kr/gdgcampuskorea/event/131744)
+
+## 프로젝트 파일
+
+- [활동 자료](materials/)　[대외활동](materials/%EB%8C%80%EC%99%B8%ED%99%9C%EB%8F%99)
+- [소스 코드](source/)　[HackTheBeat](source/HackTheBeat)
 
 ---
 
